@@ -27,9 +27,9 @@ Abre `index.html` con una extensión de servidor estático de VS Code (por ejemp
 
 El workflow [deploy-web.yml](../.github/workflows/deploy-web.yml) publica `web/` con GitHub Pages cuando hay un push a `main`, `master` o `web-deploy`, o al ejecutarlo manualmente.
 
-1. En GitHub, abre **Settings → Pages** y elige **GitHub Actions** como origen.
-2. Sube los cambios web a `web-deploy` (o intégralos a `main`/`master`).
-3. Después del primer despliegue, abre la URL que GitHub Pages muestra y prueba el inicio de sesión.
+El workflow intenta habilitar Pages automáticamente. Si GitHub no permite hacerlo, abre **Settings → Pages** y elige **GitHub Actions** como origen; después vuelve a ejecutar el workflow desde **Actions**.
+
+Después del despliegue, abre la URL que GitHub Pages muestra y prueba el inicio de sesión.
 
 La configuración de Firebase del navegador es pública por diseño; nunca incluyas claves de cuentas de servicio o secretos privados en el sitio.
 
