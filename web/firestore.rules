@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.active == true;
+    }
+
+    match /admins/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+    }
+
+    match /employees/{id} { allow read, write: if isAdmin(); }
+    match /contracts/{id} { allow read, write: if isAdmin(); }
+    match /deductions/{id} { allow read, write: if isAdmin(); }
+    match /advances/{id} { allow read, write: if isAdmin(); }
+    match /attendance_records/{id} { allow read, write: if isAdmin(); }
+    match /daily_tasks/{id} { allow read, write: if isAdmin(); }
+    match /payroll_receipts/{id} { allow read, write: if isAdmin(); }
+    match /tools_inventory/{id} { allow read, write: if isAdmin(); }
+    match /tool_assignments/{id} { allow read, write: if isAdmin(); }
+    match /employee_attachments/{id} { allow read, write: if isAdmin(); }
+    match /employee_logs/{id} { allow read, write: if isAdmin(); }
+    match /app_settings/{id} { allow read, write: if isAdmin(); }
+    match /audit_logs/{id} { allow read, write: if isAdmin(); }
+    match /deletion_logs/{id} { allow read, write: if isAdmin(); }
+  }
+}
